@@ -1,0 +1,84 @@
+#include <iostream>
+#include <vector>
+#include <fstream>
+#include <string>
+
+using namespace std;
+
+class Student {
+public:
+    int rollNo;
+    string name;
+    float marks;
+
+    void display() {
+        cout << "Roll No: " << rollNo << " | Name: " << name << " | Marks: " << marks << endl;
+    }
+};
+
+void addStudent() {
+    Student s;
+    cout << "Enter Roll Number: ";
+    cin >> s.rollNo;
+    cin.ignore(); // Buffer clear karne ke liye
+    cout << "Enter Name: ";
+    getline(cin, s.name);
+    cout << "Enter Marks: ";
+    cin >> s.marks;
+
+    ofstream outFile("students.txt", ios::app);
+    outFile << s.rollNo << " " << s.name << " " << s.marks << endl;
+    outFile.close();
+    cout << "Record added successfully!\n";
+}
+
+void showAllStudents() {
+    ifstream inFile("students.txt");
+    int r;
+    string n;
+    float m;
+    cout << "\n--- Student List ---\n";
+    while (inFile >> r >> n >> m) {
+        cout << "Roll: " << r << ", Name: " << n << ", Marks: " << m << endl;
+    }
+    inFile.close();
+}
+
+void searchStudent() {
+    int roll;
+    cout << "Enter Roll Number to search: ";
+    cin >> roll;
+
+    ifstream inFile("students.txt");
+    int r;
+    string n;
+    float m;
+    bool found = false;
+
+    while (inFile >> r >> n >> m) {
+        if (r == roll) {
+            cout << "Found! Name: " << n << ", Marks: " << m << endl;
+            found = true;
+            break;
+        }
+    }
+    if (!found) cout << "Student not found!\n";
+    inFile.close();
+}
+
+int main() {
+    int choice;
+    while (true) {
+        cout << "\n1. Add Student\n2. Show All\n3. Search Student\n4. Exit\nEnter Choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1: addStudent(); break;
+            case 2: showAllStudents(); break;
+            case 3: searchStudent(); break;
+            case 4: return 0;
+            default: cout << "Invalid choice!\n";
+        }
+    }
+    return 0;
+}
